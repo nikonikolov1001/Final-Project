@@ -1,36 +1,41 @@
 @model CatalogDto
 @{
     ViewData["Title"] = "Каталог";
+    var hasSearch = !string.IsNullOrWhiteSpace(Model.Search);
+    var productCount = Model.Products.Count;
+    var countLabel = productCount == 1 ? "1 продукт" : $"{productCount} продукта";
 }
 
-<h1 class="h2 mb-2">Каталог</h1>
-<p class="text-secondary mb-4">Спортни обувки, облекло и екипировка.</p>
-
-<form asp-action="Index" method="get" class="row g-2 mb-4" role="search">
-    <div class="col-md-8">
-        <label for="catalog-search" class="visually-hidden">Търсене на продукт</label>
-        <input id="catalog-search" class="form-control" type="search" name="search"
-               value="@Model.Search" placeholder="Търси по име на продукт…" maxlength="100" />
-    </div>
-    <div class="col-auto">
-        <button class="btn btn-dark" type="submit">Търси</button>
-    </div>
-    @if (!string.IsNullOrWhiteSpace(Model.Search))
-    {
-        <div class="col-auto">
-            <a class="btn btn-outline-secondary" asp-action="Index">Изчисти</a>
+<div class="catalog-panel rounded-4 p-3 p-md-4 mb-4">
+    <div class="row align-items-end g-3 g-lg-4">
+        <div class="col-lg-5">
+            <h1 class="display-6 fw-bold mb-2">Каталог</h1>
+            <p class="text-secondary mb-0">Спортни обувки, облекло и екипировка.</p>
         </div>
-    }
-</form>
+        <form asp-action="Index" method="get" class="col-lg-7 catalog-search" role="search">
+            <label for="catalog-search" class="form-label fw-semibold">Търсене по име</label>
+            <div class="d-flex flex-wrap gap-2">
+                <input id="catalog-search" class="form-control" type="search" name="search"
+                       value="@Model.Search" maxlength="100" />
+                <button class="btn shop-button fw-semibold" type="submit">Търси</button>
+                @if (hasSearch)
+                {
+                    <a class="btn btn-outline-secondary" asp-action="Index">Изчисти</a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
 
-<p class="small text-secondary">Намерени продукти: @Model.Products.Count</p>
-
-@if (Model.Products.Count > 0)
+@if (productCount > 0)
 {
-    <div class="row g-4">
+    <h2 class="h6 fw-bold mb-3 catalog-results-title">
+        @(hasSearch ? $"{countLabel} за „{Model.Search}“" : countLabel)
+    </h2>
+    <div class="row g-3 g-lg-4">
         @foreach (var product in Model.Products)
         {
-            <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div class="col-sm-6 col-lg-4">
                 <partial name="_ProductCard" model="product" />
             </div>
         }
@@ -38,8 +43,13 @@
 }
 else
 {
-    <div class="alert alert-light border py-4">
-        <h2 class="h5">Няма намерени продукти</h2>
-        <p class="mb-0">Опитай с друга дума или изчисти търсенето.</p>
+    <div class="border rounded-4 bg-white p-4">
+        <h2 class="h5 mb-0 catalog-results-title">
+            @(hasSearch ? $"Няма резултати за „{Model.Search}“" : "Все още няма продукти")
+        </h2>
+        @if (hasSearch)
+        {
+            <p class="text-secondary mt-2 mb-0">Провери изписването или потърси с друга дума.</p>
+        }
     </div>
 }
