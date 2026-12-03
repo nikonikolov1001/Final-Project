@@ -1,7 +1,9 @@
+@inject SportStore.Web.Services.CartStore Cart
 @{
     var controller = ViewContext.ActionDescriptor.RouteValues["controller"];
     var action = ViewContext.ActionDescriptor.RouteValues["action"];
     var catalogAction = controller == "Catalog" ? action : null;
+    var cartCount = Cart.GetItems().Values.Sum(quantity => (long)quantity);
 }
 <!DOCTYPE html>
 <html lang="bg">
@@ -31,6 +33,10 @@
                 <li><a asp-controller="Catalog" asp-action="Equipment"
                        aria-current="@(catalogAction == "Equipment" ? "page" : null)">Екипировка</a></li>
             </ul>
+            <a class="cart-link" asp-controller="Cart" asp-action="Index"
+               aria-current="@(controller == "Cart" ? "page" : null)">
+                Количка <span class="cart-count">@cartCount</span>
+            </a>
         </nav>
     </header>
 

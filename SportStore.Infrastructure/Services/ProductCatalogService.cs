@@ -49,6 +49,18 @@ public class ProductCatalogService : IProductCatalogService
         };
     }
 
+    public async Task<IReadOnlyList<CartVariantDto>> GetVariantsAsync(IReadOnlyCollection<int> variantIds)
+    {
+        if (variantIds.Count == 0) return [];
+
+        return await db.ProductVariants.AsNoTracking()
+            .Where(variant => variantIds.Contains(variant.Id))
+            .Select(variant => new CartVariantDto(
+                variant.Id, variant.ProductId, variant.Product.Name, variant.Product.ImagePath,
+                variant.Product.Price, variant.Size, variant.Color, variant.Stock))
+            .ToListAsync();
+    }
+
     public async Task<ProductDetailsDto?> GetDetailsAsync(int id)
     {
         return await db.Products.AsNoTracking().Where(x => x.Id == id)

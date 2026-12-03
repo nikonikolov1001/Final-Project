@@ -3,9 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using SportStore.Infrastructure.Data;
 using SportStore.Core.Services;
 using SportStore.Infrastructure.Services;
+using SportStore.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton<CartStore>();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")
         ?? throw new InvalidOperationException("DefaultConnection is required.")));

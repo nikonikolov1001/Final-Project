@@ -2,19 +2,51 @@
 @{
     ViewData["Title"] = Model.Name;
     var totalStock = Model.Variants.Sum(variant => variant.Stock);
+    var availableVariants = Model.Variants.Where(variant => variant.Stock > 0).ToArray();
 }
 
 <a class="d-inline-block mb-4" asp-controller="Catalog" asp-action="Index">← Към каталога</a>
 
 <section class="row g-4 g-md-5" aria-labelledby="product-title">
     <div class="col-md-6">
-        <img class="details-image rounded" src="@Model.ImagePath" alt="@Model.Name" />
+        <img class="details-image rounded-4" src="@Model.ImagePath" alt="@Model.Name" />
     </div>
     <div class="col-md-6">
         <p class="small text-secondary mb-2">@Model.Brand · @Model.Category · @Model.Sport</p>
         <h1 id="product-title" class="h2 mb-3">@Model.Name</h1>
         <p class="h4 mb-3">@Model.Price.ToString("0.00") €</p>
         <p class="text-secondary mb-4">@Model.Description</p>
+
+        @if (TempData["CartError"] is string error)
+        {
+            <p class="alert alert-warning" role="alert">@error</p>
+        }
+        @if (availableVariants.Length > 0)
+        {
+            <form class="purchase-panel rounded-4 p-3 p-md-4 mb-4" method="post" asp-controller="Cart" asp-action="Add">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <label class="form-label fw-semibold" for="purchase-variant">Размер и цвят</label>
+                <select class="form-select mb-3" id="purchase-variant" name="variantId" required>
+                    <option value="">Избери вариант</option>
+                    @foreach (var variant in availableVariants)
+                    {
+                        <option value="@variant.Id">@variant.Size · @variant.Color (@variant.Stock бр.)</option>
+                    }
+                </select>
+                <div class="purchase-actions">
+                    <div class="purchase-quantity">
+                        <label class="form-label fw-semibold" for="purchase-quantity">Количество</label>
+                        <input class="form-control" id="purchase-quantity" type="number" name="quantity"
+                               min="1" step="1" value="1" required />
+                    </div>
+                    <button class="btn shop-button fw-semibold px-3" type="submit">Добави в количката</button>
+                </div>
+            </form>
+        }
+        else
+        {
+            <p class="badge rounded-pill stock-unavailable mb-4">Изчерпано</p>
+        }
 
         <h2 class="h5 mb-3">Варианти и наличности</h2>
         @if (Model.Variants.Count > 0)
