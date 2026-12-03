@@ -46,6 +46,17 @@ public class CatalogTests
     }
 
     [Test]
+    public async Task CatalogSearchStaysWithinTheSelectedCategory()
+    {
+        var clothing = await catalog.GetCatalogAsync("Transit", CatalogCategories.Clothing);
+        var shoes = await catalog.GetCatalogAsync("Transit", CatalogCategories.Shoes);
+
+        Assert.That(clothing.Products.Select(product => product.Name),
+            Is.EqualTo(new[] { "Суитшърт Transit" }));
+        Assert.That(shoes.Products, Is.Empty);
+    }
+
+    [Test]
     public async Task DetailsKeepOutOfStockVariantsAndReturnNullForUnknownProduct()
     {
         var mat = await database.Products.SingleAsync(

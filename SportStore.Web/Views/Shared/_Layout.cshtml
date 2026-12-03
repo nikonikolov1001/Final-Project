@@ -1,3 +1,8 @@
+@{
+    var controller = ViewContext.ActionDescriptor.RouteValues["controller"];
+    var action = ViewContext.ActionDescriptor.RouteValues["action"];
+    var catalogAction = controller == "Catalog" ? action : null;
+}
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -12,14 +17,20 @@
     <a class="visually-hidden-focusable" href="#main-content">Към съдържанието</a>
 
     <header class="border-bottom bg-white">
-        <nav class="container navbar py-3" aria-label="Основна навигация">
-            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+        <nav class="container navbar shop-nav py-3" aria-label="Основна навигация">
+            <a class="navbar-brand fw-bold mb-0" asp-controller="Home" asp-action="Index">
                 SPORT<span class="brand-accent">LINE.</span>
             </a>
-            <div class="d-flex gap-4">
-                <a asp-controller="Home" asp-action="Index">Начало</a>
-                <a asp-controller="Catalog" asp-action="Index">Каталог</a>
-            </div>
+            <ul class="shop-nav-links">
+                <li><a asp-controller="Catalog" asp-action="Index"
+                       aria-current="@(catalogAction == "Index" ? "page" : null)">Всички</a></li>
+                <li><a asp-controller="Catalog" asp-action="Shoes"
+                       aria-current="@(catalogAction == "Shoes" ? "page" : null)">Обувки</a></li>
+                <li><a asp-controller="Catalog" asp-action="Clothing"
+                       aria-current="@(catalogAction == "Clothing" ? "page" : null)">Облекло</a></li>
+                <li><a asp-controller="Catalog" asp-action="Equipment"
+                       aria-current="@(catalogAction == "Equipment" ? "page" : null)">Екипировка</a></li>
+            </ul>
         </nav>
     </header>
 

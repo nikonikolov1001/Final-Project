@@ -1,6 +1,15 @@
 @model CatalogDto
 @{
-    ViewData["Title"] = "Каталог";
+    var title = Model.Category ?? "Всички продукти";
+    ViewData["Title"] = title;
+    var catalogAction = ViewContext.ActionDescriptor.RouteValues["action"];
+    var description = catalogAction switch
+    {
+        "Shoes" => "Спортни обувки за бягане и тренировки.",
+        "Clothing" => "Тениски, суитшърти и шорти за спорт.",
+        "Equipment" => "Екипировка за тренировки и свободна игра.",
+        _ => "Спортни обувки, облекло и екипировка."
+    };
     var hasSearch = !string.IsNullOrWhiteSpace(Model.Search);
     var productCount = Model.Products.Count;
     var countLabel = productCount == 1 ? "1 продукт" : $"{productCount} продукта";
@@ -9,10 +18,10 @@
 <div class="catalog-panel rounded-4 p-3 p-md-4 mb-4">
     <div class="row align-items-end g-3 g-lg-4">
         <div class="col-lg-5">
-            <h1 class="display-6 fw-bold mb-2">Каталог</h1>
-            <p class="text-secondary mb-0">Спортни обувки, облекло и екипировка.</p>
+            <h1 class="display-6 fw-bold mb-2">@title</h1>
+            <p class="text-secondary mb-0">@description</p>
         </div>
-        <form asp-action="Index" method="get" class="col-lg-7 catalog-search" role="search">
+        <form asp-action="@catalogAction" method="get" class="col-lg-7 catalog-search" role="search">
             <label for="catalog-search" class="form-label fw-semibold">Търсене по име</label>
             <div class="d-flex flex-wrap gap-2">
                 <input id="catalog-search" class="form-control" type="search" name="search"
@@ -20,7 +29,7 @@
                 <button class="btn shop-button fw-semibold" type="submit">Търси</button>
                 @if (hasSearch)
                 {
-                    <a class="btn btn-outline-secondary" asp-action="Index">Изчисти</a>
+                    <a class="btn btn-outline-secondary" asp-action="@catalogAction">Изчисти</a>
                 }
             </div>
         </form>

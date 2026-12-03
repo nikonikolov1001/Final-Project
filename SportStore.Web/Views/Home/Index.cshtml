@@ -9,9 +9,13 @@
         <p class="mb-4">
             Спортни обувки, облекло и екипировка с наличности по размер и цвят.
         </p>
-        <a class="btn shop-button fw-semibold px-3" asp-controller="Catalog" asp-action="Index">
-            Разгледай каталога <span aria-hidden="true">→</span>
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn shop-button fw-semibold px-3" asp-controller="Catalog" asp-action="Shoes">
+                Обувки <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-outline-secondary d-inline-flex align-items-center fw-semibold px-3"
+               asp-controller="Catalog" asp-action="Clothing">Облекло</a>
+        </div>
     </div>
     <div class="hero-art">
         <img class="hero-image" src="~/images/ridge-trail.png" asp-append-version="true"

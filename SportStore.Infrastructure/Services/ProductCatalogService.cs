@@ -25,9 +25,14 @@ public class ProductCatalogService : IProductCatalogService
         };
     }
 
-    public async Task<CatalogDto> GetCatalogAsync(string? search)
+    public async Task<CatalogDto> GetCatalogAsync(string? search, string? category = null)
     {
         IQueryable<Product> products = db.Products.AsNoTracking();
+        if (category is not null)
+        {
+            products = products.Where(product => product.Category.Name == category);
+        }
+
         search = search?.Trim();
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -39,6 +44,7 @@ public class ProductCatalogService : IProductCatalogService
         return new CatalogDto
         {
             Search = search,
+            Category = category,
             Products = await Cards(products).OrderBy(x => x.Name).ToListAsync()
         };
     }

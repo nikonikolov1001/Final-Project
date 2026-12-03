@@ -25,6 +25,53 @@ a:hover {
     padding-inline: calc(var(--bs-gutter-x) * .5);
 }
 
+.shop-nav {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .5rem 1rem;
+}
+
+.shop-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.shop-nav-links a {
+    display: block;
+    padding: .5rem .625rem;
+    border-radius: .625rem;
+    font-weight: 650;
+}
+
+.shop-nav-links a[aria-current],
+.shop-nav-links a:hover {
+    background: #edf2e9;
+    color: #253e34;
+    text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+    .shop-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: flex-start;
+    }
+
+    .shop-nav-links a {
+        padding-inline: .5rem;
+        font-size: .875rem;
+    }
+}
+
 #main-content {
     flex: 1;
 }
