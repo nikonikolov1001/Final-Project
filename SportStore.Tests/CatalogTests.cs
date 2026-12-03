@@ -67,7 +67,7 @@ public class CatalogTests
     {
         var home = await catalog.GetHomeAsync();
 
-        Assert.That(home.ProductCount, Is.EqualTo(6));
+        Assert.That(home.ProductCount, Is.EqualTo(10));
         Assert.That(home.FeaturedProducts, Has.Count.EqualTo(3));
         Assert.That(home.FeaturedProducts.Select(product => product.Id), Is.Unique);
     }

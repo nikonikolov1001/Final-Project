@@ -84,6 +84,7 @@ a:hover {
 .hero-art {
     display: grid;
     place-items: center;
+    padding: clamp(1rem, 3vw, 2rem);
     background: radial-gradient(ellipse at center, #faf5e8, #dce8da 72%);
 }
 

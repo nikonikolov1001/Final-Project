@@ -20,7 +20,7 @@ public class ProductCatalogService : IProductCatalogService
         return new HomeDto
         {
             FeaturedProducts = await Cards(db.Products.AsNoTracking())
-                .OrderBy(x => x.Id).Take(3).ToListAsync(),
+                .OrderByDescending(x => x.Id).Take(3).ToListAsync(),
             ProductCount = await db.Products.CountAsync()
         };
     }
